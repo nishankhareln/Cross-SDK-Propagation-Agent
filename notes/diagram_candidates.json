@@ -1,0 +1,87 @@
+{
+  "diagram_dir": "C:\\Users\\Acer\\Desktop\\llm article\\multimodal_rag (1)\\multimodal_rag\\diagram",
+  "diagram_count": 6,
+  "code_chunk_count": 17096,
+  "counts": {
+    "architecture_guard": 126
+  },
+  "diagrams": [
+    {
+      "diagram_file": "C:\\Users\\Acer\\Desktop\\llm article\\multimodal_rag (1)\\multimodal_rag\\diagram\\1.png",
+      "diagram_title": "1",
+      "diagram_type": "Architecture diagram showing layered request-processing flow and service dispatch within a LocalStack/AWS-style gateway stack.",
+      "available_sections": [
+        "architecture",
+        "components",
+        "connections",
+        "full_diagram_description",
+        "overview",
+        "system_flow"
+      ]
+    },
+    {
+      "diagram_file": "C:\\Users\\Acer\\Desktop\\llm article\\multimodal_rag (1)\\multimodal_rag\\diagram\\2componene.png",
+      "diagram_title": "2componene",
+      "diagram_type": "Architecture diagram / request-processing pipeline diagram.",
+      "available_sections": [
+        "architecture",
+        "components",
+        "connections",
+        "full_diagram_description",
+        "overview",
+        "system_flow"
+      ]
+    },
+    {
+      "diagram_file": "C:\\Users\\Acer\\Desktop\\llm article\\multimodal_rag (1)\\multimodal_rag\\diagram\\class3.png",
+      "diagram_title": "class3",
+      "diagram_type": "Class diagram / component-style architecture diagram. It uses UML-like class boxes with attributes and methods to describe a request-processing pipeline for a LocalStack AWS gateway.",
+      "available_sections": [
+        "architecture",
+        "components",
+        "connections",
+        "full_diagram_description",
+        "overview",
+        "system_flow"
+      ]
+    },
+    {
+      "diagram_file": "C:\\Users\\Acer\\Desktop\\llm article\\multimodal_rag (1)\\multimodal_rag\\diagram\\dfd level 0..png",
+      "diagram_title": "dfd level 0.",
+      "diagram_type": "Architecture diagram",
+      "available_sections": [
+        "architecture",
+        "components",
+        "connections",
+        "full_diagram_description",
+        "overview",
+        "system_flow",
+        "training_notes"
+      ]
+    },
+    {
+      "diagram_file": "C:\\Users\\Acer\\Desktop\\llm article\\multimodal_rag (1)\\multimodal_rag\\diagram\\dfd level 1.png",
+      "diagram_title": "dfd level 1",
+      "diagram_type": "Architecture diagram",
+      "available_sections": [
+        "architecture",
+        "components",
+        "connections",
+        "full_diagram_description",
+        "overview"
+      ]
+    },
+    {
+      "diagram_file": "C:\\Users\\Acer\\Desktop\\llm article\\multimodal_rag (1)\\multimodal_rag\\diagram\\sequence.png",
+      "diagram_title": "sequence",
+      "diagram_type": "Sequence diagram.",
+      "available_sections": [
+        "architecture",
+        "components",
+        "connections",
+        "full_diagram_description",
+        "overview"
+      ]
+    }
+  ]
+}

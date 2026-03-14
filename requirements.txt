@@ -1,0 +1,46 @@
+# ── Vector DB ──────────────────────────────────────────────────────────────
+qdrant-client>=1.9.0
+
+# ── Embeddings ─────────────────────────────────────────────────────────────
+sentence-transformers>=2.7.0      # Locked: all-MiniLM-L6-v2
+torch>=2.0.0
+
+# ── AST Code Parsing ───────────────────────────────────────────────────────
+tree-sitter>=0.21.0
+tree-sitter-python>=0.21.0
+tree-sitter-java>=0.21.0
+tree-sitter-javascript>=0.21.0
+tree-sitter-typescript>=0.21.0
+tree-sitter-go>=0.21.0
+tree-sitter-rust>=0.21.0
+
+# ── BM25 ───────────────────────────────────────────────────────────────────
+rank-bm25>=0.2.2
+
+# ── Document Parsing ───────────────────────────────────────────────────────
+pypdf>=4.0.0                      # PDF text extraction
+python-docx>=1.1.0                # Word document parsing
+markdown>=3.5.0
+
+# ── Image / VLM ────────────────────────────────────────────────────────────
+Pillow>=10.0.0
+openai>=1.30.0                    # For GPT-4o image description (VLM)
+# OR: transformers>=4.40.0       # For local QwenVL (offline option)
+
+# ── Reranking ──────────────────────────────────────────────────────────────
+cohere>=5.0.0                     # Cohere Rerank API
+# OR: cross-encoder in sentence-transformers (offline option)
+
+# ── Secrets Scanning ───────────────────────────────────────────────────────
+detect-secrets>=1.4.0
+
+# ── Utilities ──────────────────────────────────────────────────────────────
+pydantic>=2.0.0                   # Data models
+python-dotenv>=1.0.0              # .env loading
+tqdm>=4.66.0                      # Progress bars
+loguru>=0.7.0                     # Structured logging
+numpy>=1.26.0
+gitpython>=3.1.40                 # Git hook integration
+
+# ── Training Export ────────────────────────────────────────────────────────
+datasets>=2.18.0                  # HuggingFace datasets (for JSONL export)
