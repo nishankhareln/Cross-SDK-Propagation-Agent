@@ -4,7 +4,7 @@ adapters/base_adapter.py
 Base class for all RAG-powered adapters.
 
 WHAT AN ADAPTER IS:
-  An adapter is NOT the QLoRA model weight yet (we haven't trained yet).
+  An adapter is NOT the LoRA model weight yet (we haven't trained yet).
   Right now, an adapter = a RAG pipeline tuned for one specific task.
 
   When you call bugfixer.run("fix the login timeout bug"), it:
@@ -12,7 +12,7 @@ WHAT AN ADAPTER IS:
     2. Builds a focused prompt for that specific task (bug fixing)
     3. Returns the context — ready to be sent to any LLM
 
-  Later, when you have trained QLoRA weights:
+  Later, when you have trained LoRA weights:
     → You load the fine-tuned adapter weights
     → The same retrieval pipeline feeds context into the fine-tuned model
     → The model generates better answers because it was trained on your team's patterns
@@ -20,7 +20,7 @@ WHAT AN ADAPTER IS:
 TODAY:
   RAG context is built and returned. You can pipe it to GPT-4o, Claude, or any LLM.
 AFTER TRAINING:
-  You attach the QLoRA adapter weights and the fine-tuned model handles generation.
+  You attach the trained adapter weights and the fine-tuned model handles generation.
 """
 from dataclasses import dataclass
 from retrieval.hybrid_retriever import HybridRetriever

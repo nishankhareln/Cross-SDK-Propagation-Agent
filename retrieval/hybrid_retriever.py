@@ -99,7 +99,7 @@ class HybridRetriever:
 
         for collection in collections:
             try:
-                hits = self.db.client.search(
+                hits = self.db.search(
                     collection_name=collection,
                     query_vector=query_vector.tolist(),
                     limit=self.cfg.top_k_dense,

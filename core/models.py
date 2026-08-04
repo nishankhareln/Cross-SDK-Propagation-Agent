@@ -124,7 +124,7 @@ class RetrievedChunk:
 @dataclass
 class TrainingExample:
     """
-    One JSONL training example for QLoRA fine-tuning.
+    One JSONL training example for adapter fine-tuning.
     Format matches HuggingFace chat template.
     """
     adapter_type: str              # bugfixer, unit_test_generator, etc.
@@ -139,7 +139,7 @@ class TrainingExample:
     verified: bool = False                # Was this manually or programmatically verified?
 
     def to_jsonl(self) -> dict:
-        """Export in HuggingFace chat format for QLoRA training."""
+        """Export in HuggingFace chat format for adapter fine-tuning."""
         return {
             "messages": [
                 {"role": "system",    "content": self.system_prompt},

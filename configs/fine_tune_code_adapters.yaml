@@ -1,0 +1,120 @@
+model:
+  base_model_name: "deepseek-ai/deepseek-coder-7b-instruct-v1.5"
+  trust_remote_code: false
+  use_fast_tokenizer: true
+  torch_dtype: "auto"
+  attn_implementation: null
+
+runtime:
+  seed: 42
+  allow_tf32: true
+  gradient_checkpointing: true
+
+quantization:
+  enabled: true
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: "bfloat16"
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: "none"
+  task_type: "CAUSAL_LM"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+data:
+  max_seq_length: 4096
+  validation_split: 0.03
+  shuffle_seed: 42
+  require_verified: true
+  max_examples: 0
+  mask_prompt_labels: true
+  sample_generations: 3
+
+training:
+  num_train_epochs: 20
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 16
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  max_grad_norm: 0.3
+  lr_scheduler_type: "cosine"
+  logging_steps: 10
+  save_steps: 100
+  eval_steps: 100
+  save_total_limit: 5
+  bf16: false
+  fp16: false
+  optim: "adamw_torch"
+  group_by_length: true
+  dataloader_num_workers: 0
+  gradient_checkpointing: true
+
+generation:
+  max_new_tokens: 768
+  do_sample: false
+  temperature: 0.0
+  top_p: 0.95
+  repetition_penalty: 1.05
+
+output:
+  adapter_root: "artifacts/adapters/code"
+  merged_root: "artifacts/adapters/merged"
+  report_root: "artifacts/reports/training"
+
+adapters:
+  bugfixer:
+    dataset_path: "training_data/code/bugfixer.jsonl"
+    output_dir: "artifacts/adapters/code/bugfixer"
+    merged_output_dir: "artifacts/adapters/merged/bugfixer"
+    report_dir: "artifacts/reports/training/bugfixer"
+    num_train_epochs: 20
+    learning_rate: 1.0e-4
+    max_examples: 0
+
+  unit_test_generator:
+    dataset_path: "training_data/code/unit_test_generator.jsonl"
+    output_dir: "artifacts/adapters/code/unit_test_generator"
+    merged_output_dir: "artifacts/adapters/merged/unit_test_generator"
+    report_dir: "artifacts/reports/training/unit_test_generator"
+    num_train_epochs: 15
+    learning_rate: 2.0e-4
+    max_examples: 0
+
+  docs_generator:
+    dataset_path: "training_data/code/docs_generator.jsonl"
+    output_dir: "artifacts/adapters/code/docs_generator"
+    merged_output_dir: "artifacts/adapters/merged/docs_generator"
+    report_dir: "artifacts/reports/training/docs_generator"
+    num_train_epochs: 15
+    learning_rate: 1.5e-4
+    save_steps: 20
+    eval_steps: 20
+    lora_r: 16
+    alpha: 32
+    max_examples: 0
+
+  code_styler:
+    dataset_path: "training_data/code/code_styler.jsonl"
+    output_dir: "artifacts/adapters/code/code_styler"
+    merged_output_dir: "artifacts/adapters/merged/code_styler"
+    report_dir: "artifacts/reports/training/code_styler"
+    num_train_epochs: 20
+    learning_rate: 1.5e-4
+    save_steps: 20
+    eval_steps: 20
+    lora_r: 16
+    alpha: 32
+    max_examples: 0

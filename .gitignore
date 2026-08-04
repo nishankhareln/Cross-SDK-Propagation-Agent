@@ -8,7 +8,9 @@ __MACOSX/
 __pycache__/
 notes/localstack_candidates.json
 training_data/
+artifacts/
 *.jsonl
+
 
 localstack/ 
 

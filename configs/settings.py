@@ -35,9 +35,24 @@ RAW_IMAGES_DIR = DATA_DIR / "raw" / "images"
 RAW_DIAGRAM_DIR = BASE_DIR / "diagram"
 PROCESSED_DIR = DATA_DIR / "processed"
 TRAINING_DIR = DATA_DIR / "training"
+ARTIFACTS_DIR = BASE_DIR / "artifacts"
+CHECKPOINTS_DIR = ARTIFACTS_DIR / "checkpoints"
+ADAPTER_ARTIFACTS_DIR = ARTIFACTS_DIR / "adapters"
+REPORTS_DIR = ARTIFACTS_DIR / "reports"
 
 # Auto-create directories
-for d in [RAW_CODE_DIR, RAW_DOCS_DIR, RAW_SOPS_DIR, RAW_DIAGRAM_DIR, PROCESSED_DIR, TRAINING_DIR]:
+for d in [
+    RAW_CODE_DIR,
+    RAW_DOCS_DIR,
+    RAW_SOPS_DIR,
+    RAW_DIAGRAM_DIR,
+    PROCESSED_DIR,
+    TRAINING_DIR,
+    ARTIFACTS_DIR,
+    CHECKPOINTS_DIR,
+    ADAPTER_ARTIFACTS_DIR,
+    REPORTS_DIR,
+]:
     d.mkdir(parents=True, exist_ok=True)
 
 
@@ -242,6 +257,31 @@ class TrainingConfig:
     })
     # Max tokens for training input context
     max_context_tokens: int = 3000
+    code_adapter_names: list = field(default_factory=lambda: [
+        "bugfixer",
+        "unit_test_generator",
+        "docs_generator",
+        "code_styler",
+    ])
+    review_adapter_names: list = field(default_factory=lambda: [
+        "architecture_guard",
+        "doc_guard",
+        "sop_guard",
+    ])
+
+
+@dataclass
+class LocalGenerationConfig:
+    config_path: Path = BASE_DIR / "configs" / "fine_tune_code_adapters.yaml"
+    adapter_root: Path = ADAPTER_ARTIFACTS_DIR / "code"
+    merged_adapter_root: Path = ADAPTER_ARTIFACTS_DIR / "merged"
+    report_root: Path = REPORTS_DIR / "training"
+    max_input_tokens: int = 4096
+    max_new_tokens: int = 768
+    temperature: float = 0.0
+    top_p: float = 0.95
+    repetition_penalty: float = 1.05
+    do_sample: bool = False
 
 
 # â”€â”€ Instantiated configs (import these) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -254,5 +294,6 @@ bm25 = BM25Config()
 retrieval = RetrievalConfig()
 router = RouterConfig()
 training = TrainingConfig()
+local_generation = LocalGenerationConfig()
 
 

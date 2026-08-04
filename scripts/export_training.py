@@ -2,7 +2,7 @@
 scripts/export_training.py
 
 Export JSONL training datasets from the indexed RAG data.
-These JSONL files are then used for QLoRA fine-tuning.
+These JSONL files are then used for adapter fine-tuning.
 
 Usage:
     # Export one adapter
@@ -51,9 +51,9 @@ def main():
         count = builder.export(args.adapter, out_path, max_examples=args.max_examples)
         print(f"Done: {count} examples exported")
 
-    print("\n✅ JSONL files ready for QLoRA training.")
-    print("   Next: Run QLoRA fine-tuning with HuggingFace PEFT:")
-    print("   python -m peft train --config configs/qlora_config.yaml")
+    print("\n✅ JSONL files ready for fine-tuning.")
+    print("   Next: train a code adapter with:")
+    print("   python scripts/train_code_adapter.py --adapter bugfixer")
 
 
 if __name__ == "__main__":

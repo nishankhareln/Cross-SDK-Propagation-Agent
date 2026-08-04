@@ -150,6 +150,53 @@ class VectorDBClient:
                 break
         return total
 
+    def search(
+        self,
+        *,
+        collection_name: str,
+        query_vector: list[float],
+        limit: int,
+        query_filter=None,
+        with_payload: bool = False,
+    ):
+        """Compatibility wrapper for Qdrant dense search across client versions."""
+        client = self.client
+
+        search_method = getattr(client, "search", None)
+        if callable(search_method):
+            return search_method(
+                collection_name=collection_name,
+                query_vector=query_vector,
+                limit=limit,
+                query_filter=query_filter,
+                with_payload=with_payload,
+                with_vectors=False,
+            )
+
+        query_points_method = getattr(client, "query_points", None)
+        if callable(query_points_method):
+            response = query_points_method(
+                collection_name=collection_name,
+                query=query_vector,
+                limit=limit,
+                query_filter=query_filter,
+                with_payload=with_payload,
+                with_vectors=False,
+            )
+            points = getattr(response, "points", None)
+            if points is not None:
+                return list(points)
+            if isinstance(response, list):
+                return response
+            raise TypeError(
+                f"Unsupported query_points response type: {type(response).__name__}"
+            )
+
+        raise AttributeError(
+            "Qdrant client does not expose a supported dense-search method "
+            "(expected search or query_points)."
+        )
+
     def delete_by_source_file(self, collection_name: str, source_file: str):
         """
         Delete all chunks from a specific file.

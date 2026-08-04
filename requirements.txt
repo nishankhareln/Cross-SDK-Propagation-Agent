@@ -44,3 +44,13 @@ gitpython>=3.1.40                 # Git hook integration
 
 # ── Training Export ────────────────────────────────────────────────────────
 datasets>=2.18.0                  # HuggingFace datasets (for JSONL export)
+transformers>=4.46.0
+accelerate>=1.1.0
+peft>=0.13.0
+PyYAML>=6.0.2
+safetensors>=0.4.5
+# Optional for supported CUDA environments only:
+# bitsandbytes>=0.45.0
+
+# UI
+streamlit>=1.37.0
